@@ -1,0 +1,248 @@
+LOGICAL_TRANSFORMATION_RULE_ID,MAINTENANCE_AGENCY_ID,ALGORITHM,DESCRIPTION,DOCUMENT_URL,ANNEX,LOGICAL_TRANSFORMATION_RULE_TYPE,VALID_FROM,VALID_TO
+TR_F_20.05.a_OL,FREEBIRD,R_F_20.05.a,,,,,2026-03-01,9999-12-31
+TR_F_20.05.a_R0010_C0010_OL,FREEBIRD,R_F_20.05.a_ALL;R_F_20.05.a_R0010;R_F_20.05.a_C0010,,,,,2026-03-01,9999-12-31
+TR_F_20.05.a_R0010_C0022_OL,FREEBIRD,R_F_20.05.a_ALL;R_F_20.05.a_R0010;R_F_20.05.a_C0022,,,,,2026-03-01,9999-12-31
+TR_F_20.05.a_R0010_C0025_OL,FREEBIRD,R_F_20.05.a_ALL;R_F_20.05.a_R0010;R_F_20.05.a_C0025,,,,,2026-03-01,9999-12-31
+TR_F_20.05.a_R0010_C0026_OL,FREEBIRD,R_F_20.05.a_ALL;R_F_20.05.a_R0010;R_F_20.05.a_C0026,,,,,2026-03-01,9999-12-31
+TR_F_20.05.a_R0020_C0010_OL,FREEBIRD,R_F_20.05.a_ALL;R_F_20.05.a_R0020;R_F_20.05.a_C0010,,,,,2026-03-01,9999-12-31
+TR_F_20.05.a_R0020_C0025_OL,FREEBIRD,R_F_20.05.a_ALL;R_F_20.05.a_R0020;R_F_20.05.a_C0025,,,,,2026-03-01,9999-12-31
+TR_F_20.05.a_R0020_C0026_OL,FREEBIRD,R_F_20.05.a_ALL;R_F_20.05.a_R0020;R_F_20.05.a_C0026,,,,,2026-03-01,9999-12-31
+TR_F_20.05.a_R0030_C0010_OL,FREEBIRD,R_F_20.05.a_ALL;R_F_20.05.a_R0030;R_F_20.05.a_C0010,,,,,2026-03-01,9999-12-31
+TR_F_20.05.a_R0030_C0025_OL,FREEBIRD,R_F_20.05.a_ALL;R_F_20.05.a_R0030;R_F_20.05.a_C0025,,,,,2026-03-01,9999-12-31
+TR_F_20.05.a_R0030_C0026_OL,FREEBIRD,R_F_20.05.a_ALL;R_F_20.05.a_R0030;R_F_20.05.a_C0026,,,,,2026-03-01,9999-12-31
+BIRD_EX_F_20.05.a_OL__TYP_INSTRMNT_910_CRDT_FCLTY,FREEBIRD,"	@lineage(dependencies={""CRDT_FCLTY.CRDT_FCLTY_TYP""})
+	def calc_TYP_INSTRMNT_910_CRDT_FCLTYs(self) :
+		items = [] # TYP_INSTRMNT_910_CRDT_FCLTY[
+		# Written from the join configuration of FINREP_REF: main table CRDT_FCLTY.
+		# Its rows are those its selection holds for: CRDT_FCLTY.CRDT_FCLTY_TYP in TYP_CMMTMNT_20.
+		for crdt_fclty in self.CRDT_FCLTY_Table or []:
+			if not ((crdt_fclty.CRDT_FCLTY_TYP in ('20',))):
+				continue
+			newItem = TYP_INSTRMNT_910_CRDT_FCLTY()
+			newItem.CRDT_FCLTY = crdt_fclty
+			items.append(newItem)
+		return items
+",Create rows for report F_20.05.a_OL; join TYP_INSTRMNT_910_CRDT_FCLTY,,,GEN,,
+BIRD_EX_F_20.05.a_OL__TYP_INSTRMNT_910_INSTRMNT,FREEBIRD,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT"", ""INSTRMNT_RL.theINSTRMNT""})
+	def calc_TYP_INSTRMNT_910_INSTRMNTs(self) :
+		items = [] # TYP_INSTRMNT_910_INSTRMNT[
+		# Written from the join configuration of FINREP_REF: main table INSTRMNT.
+		# Its rows are those whose INSTRMNT.INSTRMNT_TYP_PRDCT is in TYP_INSTRMNT_910.
+		# One item for each INSTRMNT_RL of its INSTRMNT; none where it has none.
+		instrmnt_rl_of = {}
+		for row in self.INSTRMNT_RL_Table or []:
+			instrmnt_rl_of.setdefault(row.theINSTRMNT_id, []).append(row)
+		for instrmnt in self.INSTRMNT_Table or []:
+			if instrmnt.INSTRMNT_TYP_PRDCT not in ('1011',):
+				continue
+			for instrmnt_rl in instrmnt_rl_of.get(instrmnt.INSTRMNT_uniqueID, []):
+				newItem = TYP_INSTRMNT_910_INSTRMNT()
+				newItem.INSTRMNT = instrmnt
+				newItem.INSTRMNT_RL = instrmnt_rl
+				items.append(newItem)
+		return items
+",Create rows for report F_20.05.a_OL; join TYP_INSTRMNT_910_INSTRMNT,,,GEN,,
+BIRD_EX_F_20.05.a_OL__TYP_INSTRMNT_920_INSTRMNT,FREEBIRD,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT"", ""INSTRMNT_RL.theINSTRMNT""})
+	def calc_TYP_INSTRMNT_920_INSTRMNTs(self) :
+		items = [] # TYP_INSTRMNT_920_INSTRMNT[
+		# Written from the join configuration of FINREP_REF: main table INSTRMNT.
+		# Its rows are those whose INSTRMNT.INSTRMNT_TYP_PRDCT is in TYP_INSTRMNT_920.
+		# One item for each INSTRMNT_RL of its INSTRMNT; none where it has none.
+		instrmnt_rl_of = {}
+		for row in self.INSTRMNT_RL_Table or []:
+			instrmnt_rl_of.setdefault(row.theINSTRMNT_id, []).append(row)
+		for instrmnt in self.INSTRMNT_Table or []:
+			if instrmnt.INSTRMNT_TYP_PRDCT not in ('10', '13', '14', '5', '6', '7', '8', '9'):
+				continue
+			for instrmnt_rl in instrmnt_rl_of.get(instrmnt.INSTRMNT_uniqueID, []):
+				newItem = TYP_INSTRMNT_920_INSTRMNT()
+				newItem.INSTRMNT = instrmnt
+				newItem.INSTRMNT_RL = instrmnt_rl
+				items.append(newItem)
+		return items
+",Create rows for report F_20.05.a_OL; join TYP_INSTRMNT_920_INSTRMNT,,,GEN,,
+BIRD_EX_F_20.05.a_OL__TYP_INSTRMNT_930_INSTRMNT,FREEBIRD,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT"", ""INSTRMNT_RL.theINSTRMNT""})
+	def calc_TYP_INSTRMNT_930_INSTRMNTs(self) :
+		items = [] # TYP_INSTRMNT_930_INSTRMNT[
+		# Written from the join configuration of FINREP_REF: main table INSTRMNT.
+		# Its rows are those whose INSTRMNT.INSTRMNT_TYP_PRDCT is in TYP_INSTRMNT_930.
+		# One item for each INSTRMNT_RL of its INSTRMNT; none where it has none.
+		instrmnt_rl_of = {}
+		for row in self.INSTRMNT_RL_Table or []:
+			instrmnt_rl_of.setdefault(row.theINSTRMNT_id, []).append(row)
+		for instrmnt in self.INSTRMNT_Table or []:
+			if instrmnt.INSTRMNT_TYP_PRDCT not in ('1011',):
+				continue
+			for instrmnt_rl in instrmnt_rl_of.get(instrmnt.INSTRMNT_uniqueID, []):
+				newItem = TYP_INSTRMNT_930_INSTRMNT()
+				newItem.INSTRMNT = instrmnt
+				newItem.INSTRMNT_RL = instrmnt_rl
+				items.append(newItem)
+		return items
+",Create rows for report F_20.05.a_OL; join TYP_INSTRMNT_930_INSTRMNT,,,GEN,,
+BIRD_EX_F_20.05.a_R0010_C0010_OL__TYP_INSTRMNT_910_CRDT_FCLTY,FREEBIRD,"@lineage(dependencies=[])
+def calc_referenced_items__TYP_INSTRMNT_910_CRDT_FCLTY(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_910_CRDT_FCLTY_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_910_CRDT_FCLTY_Table.TYP_INSTRMNT_910_CRDT_FCLTYs
+        for item in items:
+            filter_passed = True
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_910_CRDT_FCLTY rows for datapoint F_20.05.a_R0010_C0010_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0010_C0010_OL__TYP_INSTRMNT_910_INSTRMNT,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_910_INSTRMNT.INSTRMNT_TYP_PRDCT'})
+def calc_referenced_items__TYP_INSTRMNT_910_INSTRMNT(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_910_INSTRMNT_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_910_INSTRMNT_Table.TYP_INSTRMNT_910_INSTRMNTs
+        for item in items:
+            filter_passed = True
+            filter_passed = all([item.INSTRMNT_TYP_PRDCT() in ['1011']])
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_910_INSTRMNT rows for datapoint F_20.05.a_R0010_C0010_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0010_C0022_OL__TYP_INSTRMNT_910_CRDT_FCLTY,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_910_CRDT_FCLTY.FRBRNC_STTS'})
+def calc_referenced_items__TYP_INSTRMNT_910_CRDT_FCLTY(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_910_CRDT_FCLTY_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_910_CRDT_FCLTY_Table.TYP_INSTRMNT_910_CRDT_FCLTYs
+        for item in items:
+            filter_passed = True
+            filter_passed = all([item.FRBRNC_STTS() in ['1', '10', '11', '12', '3', '4', '5']])
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_910_CRDT_FCLTY rows for datapoint F_20.05.a_R0010_C0022_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0010_C0022_OL__TYP_INSTRMNT_910_INSTRMNT,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_910_INSTRMNT.FRBRNC_STTS', 'TYP_INSTRMNT_910_INSTRMNT.INSTRMNT_TYP_PRDCT'})
+def calc_referenced_items__TYP_INSTRMNT_910_INSTRMNT(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_910_INSTRMNT_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_910_INSTRMNT_Table.TYP_INSTRMNT_910_INSTRMNTs
+        for item in items:
+            filter_passed = True
+            filter_passed = all([item.FRBRNC_STTS() in ['1', '10', '11', '12', '3', '4', '5'], item.INSTRMNT_TYP_PRDCT() in ['1011']])
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_910_INSTRMNT rows for datapoint F_20.05.a_R0010_C0022_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0010_C0025_OL__TYP_INSTRMNT_910_CRDT_FCLTY,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_910_CRDT_FCLTY.PRFRMNG_STTS'})
+def calc_referenced_items__TYP_INSTRMNT_910_CRDT_FCLTY(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_910_CRDT_FCLTY_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_910_CRDT_FCLTY_Table.TYP_INSTRMNT_910_CRDT_FCLTYs
+        for item in items:
+            filter_passed = True
+            filter_passed = all([item.PRFRMNG_STTS() in ['1']])
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_910_CRDT_FCLTY rows for datapoint F_20.05.a_R0010_C0025_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0010_C0025_OL__TYP_INSTRMNT_910_INSTRMNT,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_910_INSTRMNT.INSTRMNT_TYP_PRDCT', 'TYP_INSTRMNT_910_INSTRMNT.PRFRMNG_STTS'})
+def calc_referenced_items__TYP_INSTRMNT_910_INSTRMNT(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_910_INSTRMNT_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_910_INSTRMNT_Table.TYP_INSTRMNT_910_INSTRMNTs
+        for item in items:
+            filter_passed = True
+            filter_passed = all([item.INSTRMNT_TYP_PRDCT() in ['1011'], item.PRFRMNG_STTS() in ['1', '12', '13', '18', '19', '20']])
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_910_INSTRMNT rows for datapoint F_20.05.a_R0010_C0025_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0010_C0026_OL__TYP_INSTRMNT_910_CRDT_FCLTY,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_910_CRDT_FCLTY.DFLT_STTS', 'TYP_INSTRMNT_910_CRDT_FCLTY.PRFRMNG_STTS'})
+def calc_referenced_items__TYP_INSTRMNT_910_CRDT_FCLTY(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_910_CRDT_FCLTY_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_910_CRDT_FCLTY_Table.TYP_INSTRMNT_910_CRDT_FCLTYs
+        for item in items:
+            filter_passed = True
+            filter_passed = all([item.DFLT_STTS() in ['6'], item.PRFRMNG_STTS() in ['1']])
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_910_CRDT_FCLTY rows for datapoint F_20.05.a_R0010_C0026_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0010_C0026_OL__TYP_INSTRMNT_910_INSTRMNT,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_910_INSTRMNT.DFLT_STTS', 'TYP_INSTRMNT_910_INSTRMNT.INSTRMNT_TYP_PRDCT', 'TYP_INSTRMNT_910_INSTRMNT.PRFRMNG_STTS'})
+def calc_referenced_items__TYP_INSTRMNT_910_INSTRMNT(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_910_INSTRMNT_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_910_INSTRMNT_Table.TYP_INSTRMNT_910_INSTRMNTs
+        for item in items:
+            filter_passed = True
+            raise NotImplementedError('Cannot author a source-aware predicate for DFLT_STTS: the selected input accessor has no compatible, enumerated candidate subdomain.')
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_910_INSTRMNT rows for datapoint F_20.05.a_R0010_C0026_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0020_C0010_OL__TYP_INSTRMNT_920_INSTRMNT,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_920_INSTRMNT.INSTRMNT_TYP_PRDCT'})
+def calc_referenced_items__TYP_INSTRMNT_920_INSTRMNT(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_920_INSTRMNT_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_920_INSTRMNT_Table.TYP_INSTRMNT_920_INSTRMNTs
+        for item in items:
+            filter_passed = True
+            filter_passed = all([item.INSTRMNT_TYP_PRDCT() in ['10', '13', '14', '5', '6', '7', '8', '9']])
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_920_INSTRMNT rows for datapoint F_20.05.a_R0020_C0010_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0020_C0022_OL__TYP_INSTRMNT_920_INSTRMNT,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_920_INSTRMNT.FRBRNC_STTS', 'TYP_INSTRMNT_920_INSTRMNT.INSTRMNT_TYP_PRDCT'})
+def calc_referenced_items__TYP_INSTRMNT_920_INSTRMNT(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_920_INSTRMNT_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_920_INSTRMNT_Table.TYP_INSTRMNT_920_INSTRMNTs
+        for item in items:
+            filter_passed = True
+            filter_passed = all([item.FRBRNC_STTS() in ['1', '10', '11', '12', '3', '4', '5'], item.INSTRMNT_TYP_PRDCT() in ['10', '13', '14', '5', '6', '7', '8', '9']])
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_920_INSTRMNT rows for datapoint F_20.05.a_R0020_C0022_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0020_C0025_OL__TYP_INSTRMNT_920_INSTRMNT,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_920_INSTRMNT.INSTRMNT_TYP_PRDCT', 'TYP_INSTRMNT_920_INSTRMNT.PRFRMNG_STTS'})
+def calc_referenced_items__TYP_INSTRMNT_920_INSTRMNT(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_920_INSTRMNT_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_920_INSTRMNT_Table.TYP_INSTRMNT_920_INSTRMNTs
+        for item in items:
+            filter_passed = True
+            filter_passed = all([item.INSTRMNT_TYP_PRDCT() in ['10', '13', '14', '5', '6', '7', '8', '9'], item.PRFRMNG_STTS() in ['1', '12', '13', '18', '19', '20']])
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_920_INSTRMNT rows for datapoint F_20.05.a_R0020_C0025_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0020_C0026_OL__TYP_INSTRMNT_920_INSTRMNT,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_920_INSTRMNT.DFLT_STTS', 'TYP_INSTRMNT_920_INSTRMNT.INSTRMNT_TYP_PRDCT', 'TYP_INSTRMNT_920_INSTRMNT.PRFRMNG_STTS'})
+def calc_referenced_items__TYP_INSTRMNT_920_INSTRMNT(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_920_INSTRMNT_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_920_INSTRMNT_Table.TYP_INSTRMNT_920_INSTRMNTs
+        for item in items:
+            filter_passed = True
+            raise NotImplementedError('Cannot author a source-aware predicate for DFLT_STTS: the selected input accessor has no compatible, enumerated candidate subdomain.')
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_920_INSTRMNT rows for datapoint F_20.05.a_R0020_C0026_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0030_C0010_OL__TYP_INSTRMNT_930_INSTRMNT,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_930_INSTRMNT.INSTRMNT_TYP_PRDCT'})
+def calc_referenced_items__TYP_INSTRMNT_930_INSTRMNT(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_930_INSTRMNT_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_930_INSTRMNT_Table.TYP_INSTRMNT_930_INSTRMNTs
+        for item in items:
+            filter_passed = True
+            filter_passed = all([item.INSTRMNT_TYP_PRDCT() in ['1011']])
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_930_INSTRMNT rows for datapoint F_20.05.a_R0030_C0010_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0030_C0022_OL__TYP_INSTRMNT_930_INSTRMNT,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_930_INSTRMNT.FRBRNC_STTS', 'TYP_INSTRMNT_930_INSTRMNT.INSTRMNT_TYP_PRDCT'})
+def calc_referenced_items__TYP_INSTRMNT_930_INSTRMNT(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_930_INSTRMNT_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_930_INSTRMNT_Table.TYP_INSTRMNT_930_INSTRMNTs
+        for item in items:
+            filter_passed = True
+            filter_passed = all([item.FRBRNC_STTS() in ['1', '10', '11', '12', '3', '4', '5'], item.INSTRMNT_TYP_PRDCT() in ['1011']])
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_930_INSTRMNT rows for datapoint F_20.05.a_R0030_C0022_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0030_C0025_OL__TYP_INSTRMNT_930_INSTRMNT,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_930_INSTRMNT.INSTRMNT_TYP_PRDCT', 'TYP_INSTRMNT_930_INSTRMNT.PRFRMNG_STTS'})
+def calc_referenced_items__TYP_INSTRMNT_930_INSTRMNT(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_930_INSTRMNT_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_930_INSTRMNT_Table.TYP_INSTRMNT_930_INSTRMNTs
+        for item in items:
+            filter_passed = True
+            filter_passed = all([item.INSTRMNT_TYP_PRDCT() in ['1011'], item.PRFRMNG_STTS() in ['1', '12', '13', '18', '19', '20']])
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_930_INSTRMNT rows for datapoint F_20.05.a_R0030_C0025_OL,,,GEN,,
+BIRD_EX_F_20.05.a_R0030_C0026_OL__TYP_INSTRMNT_930_INSTRMNT,FREEBIRD,"@lineage(dependencies={'TYP_INSTRMNT_930_INSTRMNT.DFLT_STTS', 'TYP_INSTRMNT_930_INSTRMNT.INSTRMNT_TYP_PRDCT', 'TYP_INSTRMNT_930_INSTRMNT.PRFRMNG_STTS'})
+def calc_referenced_items__TYP_INSTRMNT_930_INSTRMNT(self):
+    if self.F_20_05_a_OL_TYP_INSTRMNT_930_INSTRMNT_Table is not None:
+        items = self.F_20_05_a_OL_TYP_INSTRMNT_930_INSTRMNT_Table.TYP_INSTRMNT_930_INSTRMNTs
+        for item in items:
+            filter_passed = True
+            raise NotImplementedError('Cannot author a source-aware predicate for DFLT_STTS: the selected input accessor has no compatible, enumerated candidate subdomain.')
+            if filter_passed:
+                self.F_20_05_a_OLs.append(item)
+",Select TYP_INSTRMNT_930_INSTRMNT rows for datapoint F_20.05.a_R0030_C0026_OL,,,GEN,,
+BIRD_EX_F_20.05.a_OL__TYP_INSTRMNT_910_CRDT_FCLTY_CLLTRL_RCVD_INSTRMNT_ASSGNMNT,FREEBIRD,,Join structure; algorithm supplied by the executable implementation.,,,GEN,,
+BIRD_EX_F_20.05.a_OL__TYP_INSTRMNT_910_PRVSNS_ASSCTD_WTH_CRDT_FCLTY,FREEBIRD,,Join structure; algorithm supplied by the executable implementation.,,,GEN,,
+BIRD_EX_F_20.05.a_OL__TYP_INSTRMNT_910_PRVSNS_ASSCTD_WTH_OFF_BLNC_SHT_ITM_GIVEN,FREEBIRD,,Join structure; algorithm supplied by the executable implementation.,,,GEN,,
+BIRD_EX_F_20.05.a_OL__TYP_INSTRMNT_920_PRVSNS_ASSCTD_WTH_CRDT_FCLTY,FREEBIRD,,Join structure; algorithm supplied by the executable implementation.,,,GEN,,
+BIRD_EX_F_20.05.a_OL__TYP_INSTRMNT_920_PRVSNS_ASSCTD_WTH_OFF_BLNC_SHT_ITM_GIVEN,FREEBIRD,,Join structure; algorithm supplied by the executable implementation.,,,GEN,,
+BIRD_EX_F_20.05.a_OL__TYP_INSTRMNT_930_PRVSNS_ASSCTD_WTH_CRDT_FCLTY,FREEBIRD,,Join structure; algorithm supplied by the executable implementation.,,,GEN,,
+BIRD_EX_F_20.05.a_OL__TYP_INSTRMNT_930_PRVSNS_ASSCTD_WTH_OFF_BLNC_SHT_ITM_GIVEN,FREEBIRD,,Join structure; algorithm supplied by the executable implementation.,,,GEN,,
